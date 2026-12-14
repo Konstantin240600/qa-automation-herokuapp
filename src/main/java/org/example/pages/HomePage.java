@@ -23,6 +23,6 @@ public void openWebsiteHerokuapp(){
 }
     public void openFormAuthentication(){
         log.info("Переход на странице на ссылку {}",FORM_AUTHENTICATION_PAGE);
-        wait.until(ExpectedConditions.visibilityOfElementLocated(FORM_AUTHENTICATION_PAGE)).click();
+        wait.until(ExpectedConditions.elementToBeClickable(FORM_AUTHENTICATION_PAGE)).click();
     }
 }
