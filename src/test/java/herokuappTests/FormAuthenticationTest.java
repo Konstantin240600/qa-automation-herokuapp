@@ -11,7 +11,6 @@ import org.testng.annotations.Test;
 
 public class FormAuthenticationTest extends BaseTest {
     HomePage homePage;
-    WebDriver driver;
     LoginPage loginPage;
     SecureAreaPage secureAreaPage;
 
@@ -19,7 +18,6 @@ public class FormAuthenticationTest extends BaseTest {
     //SuperSecretPassword!
     @BeforeMethod
     public void initPages() {
-        driver = DriverManager.getDriver();
         homePage = new HomePage(driver);
         loginPage = new LoginPage(driver);
         secureAreaPage = new SecureAreaPage(driver);
@@ -36,5 +34,15 @@ public class FormAuthenticationTest extends BaseTest {
         String textSuccessLoginActual = secureAreaPage.getSuccessMessageText();
         Assert.assertTrue(textSuccessLoginActual.contains("You logged into a secure area!"),
                 "Ошибка: несовпадение актуального и ожидаемого текста");
+    }
+    @Test(testName = "TC-2: Неуспешная авторизация с неверным именем пользователя")
+    public void invalidUsernameTest(){
+        homePage.openWebsiteHerokuapp();
+        homePage.openFormAuthentication();
+        loginPage.setUsername("wrongUser");
+        loginPage.setPassword("SuperSecretPassword!");
+        loginPage.buttonLoginClick();
+        String textUnsuccessfulLoginActual = secureAreaPage.getUnsuccessfulMessageText();
+        Assert.assertTrue(textUnsuccessfulLoginActual.contains("Your username is invalid!"),"Ошибка: несовпадение актуального и ожидаемого текста");
     }
 }
