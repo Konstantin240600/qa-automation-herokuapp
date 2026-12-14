@@ -16,4 +16,8 @@ public class SecureAreaPage extends BasePage{
         log.info("Получаем текст успешного входа");
         return wait.until(ExpectedConditions.visibilityOfElementLocated(TEXT_SUCCESS_LOGIN)).getText();
     }
+    public String getUnsuccessfulMessageText(){
+        log.info("Получаем текст о неуспешном входе");
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(TEXT_SUCCESS_LOGIN)).getText();
+    }
 }
